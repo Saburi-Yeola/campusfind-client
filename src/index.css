@@ -1,0 +1,94 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+  --secondary: #ec4899;
+  --accent: #f59e0b;
+  
+  /* Light Mode - Enhanced High Contrast */
+  --background: #f8fafc;
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  
+  color-scheme: light;
+}
+
+.dark {
+  --background: #09090b;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
+  --text-main: #fafafa;
+  --text-muted: #a1a1aa;
+  
+  color-scheme: dark;
+}
+
+@layer base {
+  html, body, #root {
+    @apply min-h-screen;
+    background-color: var(--background) !important;
+    color: var(--text-main) !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    @apply font-['Plus_Jakarta_Sans'] transition-colors duration-300;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card-bg backdrop-blur-xl border border-border rounded-2xl;
+  }
+
+  /* Fixed glass-card-hover to be theme-aware */
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:bg-primary/5 hover:border-primary/20 hover:scale-[1.01];
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl bg-primary text-white font-semibold transition-all hover:bg-primary-light hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] active:scale-95;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 rounded-xl border border-border bg-card-bg font-semibold transition-all hover:bg-primary/5 hover:border-primary/20 active:scale-95 text-text-main;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-light via-primary to-secondary;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Map Elements */
+.grayscale-map .leaflet-tile-container {
+    filter: var(--map-filter, none);
+    transition: filter 0.5s ease;
+}
+
+.dark .grayscale-map .leaflet-tile-container {
+    --map-filter: grayscale(100%) invert(100%) contrast(0.8) brightness(0.8);
+}
