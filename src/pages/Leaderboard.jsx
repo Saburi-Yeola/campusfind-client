@@ -11,8 +11,11 @@ const Leaderboard = () => {
     useEffect(() => {
         const fetchLeaderboard = async () => {
             try {
-                const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/users/leaderboard`);
-                setTopUsers(res.data || []);
+                const token = localStorage.getItem('token');
+                const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/users/leaderboard`, {
+                    headers: token ? { Authorization: `Bearer ${token}` } : {}
+                });
+                setTopUsers(Array.isArray(res.data) ? res.data : []);
                 setLoading(false);
             } catch (err) {
                 console.error("Leaderboard fetch error:", err);
